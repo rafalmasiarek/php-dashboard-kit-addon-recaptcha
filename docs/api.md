@@ -10,7 +10,11 @@
 
 *final class* — `rafalmasiarek\DashboardKitRecaptcha\FailedLoginTracker` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-recaptcha/blob/main/src/FailedLoginTracker.php#L20)
 
-Tracks failed login attempts in the PHP session for the current browser session. Used by RecaptchaAddon to determine whether the reCAPTCHA widget should be displayed and verified when mode is set to 'x_failed'. The session must already be started before any method is called. AuthKit's PhpSessionTransport::initialize() guarantees this because Auth::isLoggedIn() — invoked at the top of AuthController::login() — triggers the transport initialisation.
+Tracks failed login attempts in the PHP session for the current browser session.
+
+Used by RecaptchaAddon to determine whether the reCAPTCHA widget should be displayed and verified when mode is set to 'x_failed'.
+
+The session must already be started before any method is called. AuthKit's PhpSessionTransport::initialize() guarantees this because Auth::isLoggedIn() — invoked at the top of AuthController::login() — triggers the transport initialisation.
 
 | Method | Visibility | Returns | Summary |
 |---|---|---|---|
@@ -116,7 +120,9 @@ Register the reCAPTCHA addon with the given application and container.
 private static function wireLogin(ContainerInterface $container, RecaptchaVerifier $verifier, FailedLoginTracker $tracker, string $siteKey, string $version, array $loginConfig): void
 ```
 
-Wire reCAPTCHA into the login form. Registers form slots and wraps the before_login hook to verify the token. In x_failed mode (v2 only), the captcha is shown and verified only after the threshold of consecutive failed attempts is reached within the current session. v3 is invisible and, having no widget to show/hide, always runs.
+Wire reCAPTCHA into the login form.
+
+Registers form slots and wraps the before_login hook to verify the token. In x_failed mode (v2 only), the captcha is shown and verified only after the threshold of consecutive failed attempts is reached within the current session. v3 is invisible and, having no widget to show/hide, always runs.
 
 | Param | Type | Description |
 |---|---|---|
@@ -140,7 +146,9 @@ Wire reCAPTCHA into the login form. Registers form slots and wraps the before_lo
 private static function scripts(string $version, string $siteKey, string $action): string
 ```
 
-Returns the reCAPTCHA API script tag and the submit-button blocker. The blocker disables the form's submit button immediately on page load and re-enables it only after the reCAPTCHA challenge is solved. The button is disabled again when the token expires.
+Returns the reCAPTCHA API script tag and the submit-button blocker.
+
+The blocker disables the form's submit button immediately on page load and re-enables it only after the reCAPTCHA challenge is solved. The button is disabled again when the token expires.
 
 | Param | Type | Description |
 |---|---|---|
@@ -163,7 +171,9 @@ Returns the reCAPTCHA API script tag and the submit-button blocker. The blocker 
 private static function widgetMarkup(string $version, string $siteKey, string $action): string
 ```
 
-Widget markup for the form_fields slot. v2 renders the visible checkbox div; v3 has no widget — only a hidden field the script fills in right before submit.
+Widget markup for the form_fields slot.
+
+v2 renders the visible checkbox div; v3 has no widget — only a hidden field the script fills in right before submit.
 
 | Param | Type | Description |
 |---|---|---|
@@ -225,7 +235,9 @@ v3 invisible scripts: intercepts submit, fetches a token, fills the hidden field
 private static function minifyInlineJs(string $js): string
 ```
 
-Collapses a multi-line JavaScript snippet to a single line. Trims each line, collapses internal whitespace, drops blank lines. Safe only for simple scripts — no regex literals, no template strings.
+Collapses a multi-line JavaScript snippet to a single line.
+
+Trims each line, collapses internal whitespace, drops blank lines. Safe only for simple scripts — no regex literals, no template strings.
 
 | Param | Type | Description |
 |---|---|---|
@@ -246,7 +258,9 @@ Collapses a multi-line JavaScript snippet to a single line. Trims each line, col
 private static function wireRegister(ContainerInterface $container, RecaptchaVerifier $verifier, string $siteKey, string $version, array $registerConfig): void
 ```
 
-Wire reCAPTCHA into the register form. Captcha is always shown on the register form when this method is called.
+Wire reCAPTCHA into the register form.
+
+Captcha is always shown on the register form when this method is called.
 
 | Param | Type | Description |
 |---|---|---|
@@ -300,7 +314,9 @@ public function __construct(HttpClientInterface $http, string $secretKey)
 public function verify(string $token, string $remoteIp, ?float $minScore, ?string $expectedAction): bool
 ```
 
-Verify a g-recaptcha-response token from a form submission. $minScore and $expectedAction only apply to v3 tokens — siteverify's response includes 'score' and 'action' for those; both checks are skipped (treated as passing) when the corresponding field is absent, so v2 tokens are unaffected.
+Verify a g-recaptcha-response token from a form submission.
+
+$minScore and $expectedAction only apply to v3 tokens — siteverify's response includes 'score' and 'action' for those; both checks are skipped (treated as passing) when the corresponding field is absent, so v2 tokens are unaffected.
 
 | Param | Type | Description |
 |---|---|---|
